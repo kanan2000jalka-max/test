@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Твоя игра</title>
+
+    <!-- Telegram Web App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div class="game-container">
+        <div id="background" class="background"></div>
+
+        <div class="messages-area">
+            <div class="messages-wrapper"></div>
+        </div>
+
+        <div id="choices" class="choices-container"></div>
+
+        <!-- Меню (изначально скрыто) -->
+        <div id="menu" class="menu hidden">
+            <button onclick="game.newGame()">Новая игра</button>
+            <button onclick="game.loadGame()">Продолжить</button>
+            <button onclick="game.showSettings()">Настройки</button>
+        </div>
+    </div>
+
+    <!-- Подключаем JS в правильном порядке -->
+    <script src="js/config.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/telegram.js"></script>
+
+    <script src="js/scenes.js"></script>
+
+    <!-- Подключаем все сцены (через index.js в каждой папке) -->
+    <script src="scenes/prologue/01_start.js"></script>
+    <script src="scenes/prologue/02_prologue.js"></script>
+    <script src="scenes/prologue/03_prologue.js"></script>
+
+    <!-- Ядро игры (ДОЛЖНО быть после сцен) -->
+    <script src="js/game.js"></script>
+</body>
+
+</html>
